@@ -122,6 +122,8 @@ a:hover { text-decoration: none; }
     height: 145px;
     object-fit: cover;
     border: 3px solid var(--ink);
+    filter: grayscale(100%) contrast(1.05);  /* foto em preto e branco */
+    mix-blend-mode: multiply;                /* o branco do fundo vira o amarelo da página */
 }
 
 /* ---------------------------------------------------------
