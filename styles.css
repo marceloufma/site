@@ -15,6 +15,15 @@
     --page-bottom: #fff1a6;
     --serif: "Palatino Linotype", "Book Antiqua", Palatino, "TeX Gyre Pagella", "URW Palladio L", serif;
     --sans: Tahoma, Verdana, "DejaVu Sans", Arial, sans-serif;
+
+    /* geometria do cabeçalho */
+    --head-w: 753px;     /* fim do botão Outreach: 18 + 4×168 + 3×21 */
+    --band-left: 20px;   /* início da faixa amarela */
+    --vline: 37px;       /* posição do fio vertical */
+    --text-left: 58px;   /* início do texto */
+    --photo-w: 116px;
+    --photo-h: 145px;
+    --photo-gap: 20px;
 }
 
 * { box-sizing: border-box; }
@@ -33,7 +42,6 @@ body {
 
 .page {
     max-width: 1140px;
-    padding: 0 18px 0 0;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -43,96 +51,95 @@ a { color: var(--link); }
 a:hover { text-decoration: none; }
 
 /* ---------------------------------------------------------
-   Cabeçalho: faixa amarela + fios cruzados + foto
+   Cabeçalho: faixa + fios cruzados à esquerda, foto à direita.
+   O fio horizontal e a faixa terminam exatamente no fim do
+   botão Outreach; a foto fica logo depois.
 --------------------------------------------------------- */
 
 .masthead {
+    display: grid;
+    grid-template-columns: var(--head-w) var(--photo-w);
+    column-gap: var(--photo-gap);
+    align-items: start;
+}
+
+.head-left {
     position: relative;
-    height: 150px;
+    padding: 10px 0 4px var(--band-left);
 }
 
-.masthead .band {
-    position: absolute;
-    left: 20px;
-    top: 10px;
-    width: 835px;
-    height: 134px;
-    background: linear-gradient(100deg, #ffe55c 0%, #fff0a0 45%, #fffbe3 100%);
-}
-
-/* fio vertical */
-.masthead::before {
+/* fio vertical, passando por cima da faixa */
+.head-left::before {
     content: "";
     position: absolute;
-    left: 37px;
+    left: var(--vline);
     top: 0;
+    bottom: 0;
     width: 3px;
-    height: 148px;
     background: var(--ink);
-    z-index: 2;     /* fio vertical por cima da faixa amarela */
+    z-index: 2;
 }
 
-/* fio horizontal */
-.masthead::after {
+.band {
+    background: linear-gradient(100deg, #ffe55c 0%, #fff0a0 50%, #fffbe3 100%);
+    padding: 7px 12px 10px calc(var(--text-left) - var(--band-left));
+}
+
+.name {
+    position: relative;
+    margin: 0 0 21px;
+    font-size: 26px;
+    font-weight: normal;
+    font-variant: small-caps;
+    letter-spacing: 0.22em;
+    line-height: 1.1;
+}
+
+.name a { color: var(--ink); text-decoration: none; }
+
+/* fio horizontal: da borda da página até o fim do botão Outreach */
+.name::after {
     content: "";
     position: absolute;
-    left: 0;
-    top: 54px;
-    width: 895px;
+    left: calc(-1 * var(--text-left));
+    right: -12px;
+    bottom: -12px;
     height: 3px;
     background: var(--ink);
     z-index: 2;
 }
 
-.masthead .name {
-    position: absolute;
-    left: 58px;
-    top: 17px;
-    margin: 0;
-    font-size: 26px;
-    font-weight: normal;
-    font-variant: small-caps;
-    letter-spacing: 0.22em;
-    line-height: 1;
-    white-space: nowrap;
-}
-
-.masthead .name a { color: var(--ink); text-decoration: none; }
-
-.masthead .lines {
-    position: absolute;
-    left: 58px;
-    top: 66px;
+.lines {
     margin: 0;
     font-style: italic;
     font-size: 17px;
     line-height: 40px;
 }
 
-.masthead .lines a { color: var(--ink); text-decoration: none; }
-.masthead .lines a:hover { text-decoration: underline; }
+.lines a { color: var(--ink); text-decoration: none; }
+.lines a:hover { text-decoration: underline; }
 
 .sc { font-variant: small-caps; font-style: normal; }
 
-.masthead .photo {
-    position: absolute;
-    left: 990px;
-    top: 4px;
-    width: 116px;
-    height: 145px;
+.photo {
+    display: block;
+    width: var(--photo-w);
+    height: var(--photo-h);
+    margin-top: 4px;
     object-fit: cover;
     border: 3px solid var(--ink);
-    filter: grayscale(100%) contrast(1.05);  /* foto em preto e branco */
-    mix-blend-mode: multiply;                /* o branco do fundo vira o amarelo da página */
 }
 
 /* ---------------------------------------------------------
-   Botões de navegação
+   Botões de navegação (logo abaixo da faixa)
 --------------------------------------------------------- */
 
 .nav {
-    display: flex;
-    gap: 21px;
+    grid-column: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 168px);
+    column-gap: 21px;
+    row-gap: 10px;
     margin: 8px 0 0 18px;
     padding: 0;
     list-style: none;
@@ -140,7 +147,6 @@ a:hover { text-decoration: none; }
 
 .nav a {
     display: block;
-    width: 168px;
     height: 35px;
     line-height: 35px;
     text-align: center;
@@ -166,7 +172,7 @@ a:hover { text-decoration: none; }
 
 main {
     flex: 1;
-    padding: 16px 0 30px 26px;
+    padding: 16px 18px 30px 26px;
     max-width: 1130px;
 }
 
@@ -229,7 +235,7 @@ ol.contents li, ul.contents li {
 --------------------------------------------------------- */
 
 footer {
-    margin: 0 0 0 17px;
+    margin: 0 18px 0 17px;
     padding: 0 0 10px;
     max-width: 1107px;
     border-top: 3px solid var(--ink);
@@ -241,45 +247,60 @@ footer {
 footer p { margin: 8px 0 0; text-align: center; }
 
 /* ---------------------------------------------------------
-   Telas menores
+   Celular: mesma disposição, em escala menor.
+   Faixa e botões ocupam a largura que sobra; a foto fica
+   à direita, logo depois do fim do fio horizontal.
 --------------------------------------------------------- */
 
-@media (max-width: 1160px) {
-    .masthead .photo { left: auto; right: 0; }
-}
+@media (max-width: 800px) {
+    :root {
+        --band-left: 10px;
+        --vline: 22px;
+        --text-left: 36px;
+        --photo-w: 82px;
+        --photo-h: 103px;
+        --photo-gap: 10px;
+    }
 
-@media (max-width: 1000px) {
-    .masthead .photo { display: none; }
-    .nav { flex-wrap: wrap; gap: 12px; }
-}
-
-@media (max-width: 900px) {
-    .masthead .band { width: calc(100% - 20px); }
-    .masthead::after { width: 100%; }
-}
-
-@media (max-width: 600px) {
     body { font-size: 16px; }
 
-    .masthead { height: 136px; }
-    .masthead .band { height: 122px; }
-    .masthead::before { height: 134px; left: 30px; }
-    .masthead::after { top: 48px; }
-    .masthead .name { left: 44px; top: 16px; font-size: 18px; letter-spacing: 0.12em; }
-    .masthead .lines { left: 44px; top: 58px; font-size: 15px; line-height: 30px; }
+    .masthead {
+        grid-template-columns: 1fr var(--photo-w);
+        padding-right: 14px;
+    }
 
-    .page { padding: 0; }
+    .name {
+        font-size: 18px;
+        letter-spacing: 0.1em;
+        margin-bottom: 17px;
+    }
 
-    .nav { margin: 10px 16px 0; gap: 8px; }
-    .nav li { flex: 1 1 calc(50% - 8px); }
-    .nav a { width: 100%; }
+    .name::after { bottom: -10px; }
 
-    main { padding: 12px 16px 24px; }
+    .lines {
+        font-size: 14px;
+        line-height: 1.45;
+        padding-top: 2px;
+    }
+
+    .lines br { display: none; }
+    .lines .l { display: block; margin-bottom: 4px; }
+
+    .nav {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 8px;
+        row-gap: 8px;
+        margin: 10px 0 0 var(--band-left);
+    }
+
+    .nav a { font-size: 13px; }
+
+    main { padding: 14px 14px 24px 16px; }
 
     p, blockquote { text-align: left; }
     blockquote { margin-left: 22px; }
 
     .years { display: block; min-width: 0; }
 
-    footer { margin: 0 16px; }
+    footer { margin: 0 14px 0 16px; }
 }
