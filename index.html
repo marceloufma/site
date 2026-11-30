@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Marcelo Oliveira Ribeiro</title>
-    <link rel="stylesheet" href="styles.css?v=9">
+    <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 <div class="page">
@@ -80,6 +80,33 @@
 (function () {
     var box = document.querySelector('.digits');
     if (!box) return;
+
+    /* alinha o topo dos dígitos do π com o topo da moldura da foto
+       e a base dos dígitos do e com a base da moldura */
+    function baselineOf(el) {
+        var mark = document.createElement('span');
+        mark.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+        el.appendChild(mark);
+        var y = mark.getBoundingClientRect().top;
+        el.removeChild(mark);
+        return y;
+    }
+    function trim() {
+        box.style.marginTop = box.style.marginBottom = '0px';
+        var cs = getComputedStyle(box);
+        var ctx = document.createElement('canvas').getContext('2d');
+        ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+        var cap = ctx.measureText('8').actualBoundingBoxAscent;   /* altura de um algarismo */
+        if (!cap) return;
+        var lines = box.querySelectorAll('.ln');
+        var r = box.getBoundingClientRect();
+        var top = baselineOf(lines[0]) - cap - r.top;               /* folga acima do π */
+        var bottom = r.bottom - baselineOf(lines[lines.length - 1]); /* folga abaixo do e */
+        box.style.marginTop = -top + 'px';
+        box.style.marginBottom = -bottom + 'px';
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(trim); else trim();
+
     var ds = Array.prototype.slice.call(box.querySelectorAll('.d'));
     var STEP = 30;
     ds.forEach(function (d, i) {
