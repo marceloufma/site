@@ -156,12 +156,15 @@ a:hover { text-decoration: none; }
    aparecendo uma única vez ao abrir a página (script no fim do index.html) */
 .digits {
     grid-column: 3;
-    grid-row: 1 / 4;
-    align-self: center;
+    grid-row: 2 / 4;            /* mesma altura da foto */
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;  /* π no topo da moldura, e na base */
     margin-left: 30px;
     color: #4a4230;
     font-size: 14px;
-    line-height: 19px;
+    line-height: 17px;
     font-variant-numeric: lining-nums tabular-nums;
     white-space: nowrap;
 }
@@ -172,8 +175,6 @@ a:hover { text-decoration: none; }
     justify-content: start;
     column-gap: 0.4em;
 }
-
-.digits .const + .const { margin-top: 14px; }
 
 .digits .sym { grid-row: 1; }
 .digits .sym em { font-style: italic; }
