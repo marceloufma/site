@@ -152,8 +152,8 @@ a:hover { text-decoration: none; }
 }
 
 /* π e e ao lado da foto (só na página inicial, só em tela larga):
-   dígitos em grupos de cinco, como nas tábuas antigas,
-   aparecendo um a um uma única vez */
+   dígitos em grupos de cinco, como nas tábuas antigas, aparecendo
+   um a um em ciclo (o script fica no fim do index.html) */
 .digits {
     grid-column: 3;
     grid-row: 2 / 4;
@@ -182,15 +182,13 @@ a:hover { text-decoration: none; }
 
 .digits .d {
     opacity: 0;
-    animation: digit-in 0.25s ease-out forwards;
-    animation-delay: calc(0.5s + var(--i) * 45ms);
+    transition: opacity 0.2s ease-out;
 }
 
-@keyframes digit-in { to { opacity: 1; } }
+.digits .d.on { opacity: 1; }
 
-@media (prefers-reduced-motion: reduce) {
-    .digits .d { opacity: 1; animation: none; }
-}
+/* apagar rápido no fim de cada ciclo */
+.digits.erase .d { transition-duration: 0.25s; }
 
 @media (max-width: 1120px) {
     .digits { display: none; }
