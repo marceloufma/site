@@ -40,7 +40,7 @@ body {
 }
 
 .page {
-    max-width: 1140px;
+    max-width: 1220px;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -152,11 +152,11 @@ a:hover { text-decoration: none; }
 }
 
 /* π e e ao lado da foto (só na página inicial, só em tela larga):
-   dígitos em grupos de cinco, como nas tábuas antigas, aparecendo
-   um a um em ciclo (o script fica no fim do index.html) */
+   80 casas de cada um, em grupos de cinco, como nas tábuas antigas,
+   aparecendo uma única vez ao abrir a página (script no fim do index.html) */
 .digits {
     grid-column: 3;
-    grid-row: 2 / 4;
+    grid-row: 1 / 4;
     align-self: center;
     margin-left: 30px;
     color: #4a4230;
@@ -187,10 +187,7 @@ a:hover { text-decoration: none; }
 
 .digits .d.on { opacity: 1; }
 
-/* apagar rápido no fim de cada ciclo */
-.digits.erase .d { transition-duration: 0.25s; }
-
-@media (max-width: 1120px) {
+@media (max-width: 1240px) {
     .digits { display: none; }
 }
 
