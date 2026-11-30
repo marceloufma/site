@@ -79,8 +79,6 @@
     var box = document.querySelector('.digits');
     if (!box) return;
     var ds = Array.prototype.slice.call(box.querySelectorAll('.d'));
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) { ds.forEach(function (d) { d.classList.add('on'); }); return; }
     var STEP = 45, HOLD = 2500, GAP = 700;
     function cycle() {
         box.classList.remove('erase');
